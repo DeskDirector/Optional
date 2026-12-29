@@ -38,7 +38,7 @@ namespace DeskDirector.Text.Json.AspNetCore
                 { ImplementationType: { } implType } => new ServiceDescriptor(
                     typeof(ISerializerDataContractResolver),
                     provider => new OptionalSerializerDataContractResolver(
-                        (ISerializerDataContractResolver)provider.GetRequiredService(implType)
+                        (ISerializerDataContractResolver)ActivatorUtilities.CreateInstance(provider, implType)
                     ),
                     existing.Lifetime
                 ),
