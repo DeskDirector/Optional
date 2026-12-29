@@ -23,7 +23,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="DeskDirector.Optional" Version="1.8.1" />
+		<PackageReference Include="DeskDirector.Optional" Version="1.9.2" />
 		<PackageReference Include="FluentValidation" Version="12.2.0" />
 	</ItemGroup>
 </Project>

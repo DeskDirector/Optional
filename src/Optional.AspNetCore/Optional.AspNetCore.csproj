@@ -29,7 +29,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="DeskDirector.Optional" Version="1.8.1" />
+		<PackageReference Include="DeskDirector.Optional" Version="1.9.2" />
 		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="11.0.1" />
 	</ItemGroup>
 </Project>
