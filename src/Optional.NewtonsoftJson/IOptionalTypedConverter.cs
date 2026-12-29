@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace DeskDirector.Text.Json.NewtonsoftJson
 {
@@ -8,6 +9,6 @@ namespace DeskDirector.Text.Json.NewtonsoftJson
 
         IOptional Undefined { get; }
 
-        IOptional Value(JToken? token);
+        IOptional Value(JToken? token, JsonSerializer serializer);
     }
 }

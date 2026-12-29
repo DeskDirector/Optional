@@ -38,11 +38,7 @@ namespace DeskDirector.Text.Json.NewtonsoftJson
             IOptionalTypedConverter converter = OptionalTypedConverter.GetConverter(objectType);
 
             JToken obj = JToken.Load(reader);
-            if (obj.Type == JTokenType.Null) {
-                return converter.Null;
-            }
-
-            return converter.Value(obj);
+            return obj.Type == JTokenType.Null ? converter.Null : converter.Value(obj, serializer);
         }
 
         public override bool CanConvert(Type objectType)

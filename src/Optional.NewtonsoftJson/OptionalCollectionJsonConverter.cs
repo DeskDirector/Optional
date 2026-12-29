@@ -29,16 +29,16 @@ namespace DeskDirector.Text.Json.NewtonsoftJson
             token.WriteTo(writer);
         }
 
-        public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
+        public override object ReadJson(
+            JsonReader reader,
+            Type objectType,
+            object? existingValue,
+            JsonSerializer serializer)
         {
             IOptionalTypedConverter converter = OptionalCollectionTypedConverter.GetConverter(objectType);
 
             JToken obj = JToken.Load(reader);
-            if (obj.Type == JTokenType.Null) {
-                return converter.Null;
-            }
-
-            return converter.Value(obj);
+            return obj.Type == JTokenType.Null ? converter.Null : converter.Value(obj, serializer);
         }
 
         public override bool CanConvert(Type objectType)

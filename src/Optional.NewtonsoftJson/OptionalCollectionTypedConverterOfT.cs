@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace DeskDirector.Text.Json.NewtonsoftJson
 {
@@ -8,7 +9,7 @@ namespace DeskDirector.Text.Json.NewtonsoftJson
 
         public IOptional Undefined => OptionalCollection<T>.Undefined;
 
-        public IOptional Value(JToken? token)
+        public IOptional Value(JToken? token, JsonSerializer serializer)
         {
             if (token == null) {
                 return Null;
@@ -18,7 +19,7 @@ namespace DeskDirector.Text.Json.NewtonsoftJson
                 return Null;
             }
 
-            IReadOnlyCollection<T>? value = token.ToObject<IReadOnlyCollection<T>>();
+            IReadOnlyCollection<T>? value = token.ToObject<IReadOnlyCollection<T>>(serializer);
             if (value == null) {
                 throw new InvalidOperationException(
                     $"token type is ({token.Type}) but unable convert to ICollection<{typeof(T).Name}>"

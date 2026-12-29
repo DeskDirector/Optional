@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace DeskDirector.Text.Json.NewtonsoftJson
 {
@@ -8,7 +9,7 @@ namespace DeskDirector.Text.Json.NewtonsoftJson
 
         public IOptional Undefined => Optional<T>.Undefined;
 
-        public IOptional Value(JToken? token)
+        public IOptional Value(JToken? token, JsonSerializer serializer)
         {
             if (token == null) {
                 return Null;
@@ -18,7 +19,7 @@ namespace DeskDirector.Text.Json.NewtonsoftJson
                 return Null;
             }
 
-            T? value = token.ToObject<T>();
+            T? value = token.ToObject<T>(serializer);
             if (value == null) {
                 throw new InvalidOperationException(
                     $"token type is ({token.Type}) but unable convert to {typeof(T).Name}"
