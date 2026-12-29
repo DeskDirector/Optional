@@ -21,7 +21,7 @@ namespace DeskDirector.Text.Json.Validation.Validators
                 throw new ArgumentOutOfRangeException(nameof(min), "Min for list count should be bigger or equal to zero");
             }
 
-            if (max != -1 && max <= min) {
+            if (max != -1 && max < min) {
                 throw new ArgumentOutOfRangeException(nameof(max), "Max should be larger than min.");
             }
         }
@@ -31,14 +31,11 @@ namespace DeskDirector.Text.Json.Validation.Validators
             int? count = value switch {
                 IOptional optional => GetCount(optional),
                 ICollection collection => collection.Count,
+                IEnumerable enumerable => GetCount(enumerable),
                 _ => null
             };
 
-            if (count == null) {
-                return true;
-            }
-
-            return IsCollectionValid(context, count.Value);
+            return count == null || IsCollectionValid(context, count.Value);
         }
 
         private static int? GetCount(IOptional optional)
@@ -49,8 +46,22 @@ namespace DeskDirector.Text.Json.Validation.Validators
 
             return value switch {
                 ICollection collection => collection.Count,
+                IEnumerable enumerable => GetCount(enumerable),
                 _ => null
             };
+        }
+
+        private static int GetCount(IEnumerable enumerable)
+        {
+            int count = 0;
+
+            IEnumerator enumerator = enumerable.GetEnumerator();
+            using IDisposable? enumerator1 = enumerator as IDisposable;
+            while (enumerator.MoveNext()) {
+                count++;
+            }
+
+            return count;
         }
 
         private bool IsCollectionValid(ValidationContext<TModel> context, int count)
