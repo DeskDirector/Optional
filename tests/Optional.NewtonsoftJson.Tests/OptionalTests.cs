@@ -1,7 +1,9 @@
 using System;
 using System.Runtime.Serialization;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Xunit;
+using NewtonsoftIgnore = Newtonsoft.Json.JsonIgnoreAttribute;
 
 namespace DeskDirector.Text.Json.Tests
 {
@@ -18,6 +20,9 @@ namespace DeskDirector.Text.Json.Tests
 
             [DataMember]
             public Optional<TestObject> Object { get; set; }
+
+            [DataMember, JsonIgnore(Condition = JsonIgnoreCondition.Always), NewtonsoftIgnore]
+            public Optional<string> Ignore { get; set; }
         }
 
         public class TestObject
@@ -97,7 +102,8 @@ namespace DeskDirector.Text.Json.Tests
                         new TestModel1 {
                             Integer = Optional<int>.Null,
                             String = Optional<string>.Null,
-                            Object = Optional<TestObject>.Null
+                            Object = Optional<TestObject>.Null,
+                            Ignore = Optional<string>.Null
                         },
                         """
                         {"integer":null,"string":null,"object":null}
@@ -107,7 +113,8 @@ namespace DeskDirector.Text.Json.Tests
                         new TestModel1 {
                             Integer = Optional<int>.WithValue(23),
                             String = Optional<string>.WithValue("test"),
-                            Object = Optional<TestObject>.WithValue(new TestObject { Value = "this is object" })
+                            Object = Optional<TestObject>.WithValue(new TestObject { Value = "this is object" }),
+                            Ignore = Optional<string>.WithValue("ignore")
                         },
                         """
                         {"integer":23,"string":"test","object":{"value":"this is object"}}

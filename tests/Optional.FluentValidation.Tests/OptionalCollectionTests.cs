@@ -94,7 +94,7 @@ namespace Optional.FluentValidation.Tests
         [Fact]
         public void Should_Have_Error_When_Collection_Is_Empty()
         {
-            Model model = new() { Collection = new OptionalCollection<string>(new List<string>()) };
+            Model model = new() { Collection = OptionalCollection<string>.WithValue([]) };
             TestValidationResult<Model>? result = _validator.TestValidate(model);
             result.ShouldHaveValidationErrorFor(m => m.Collection);
         }
@@ -120,7 +120,7 @@ namespace Optional.FluentValidation.Tests
                 List = new List<string> { "Item1" },
                 Alternative = new List<string> { "Item1" },
                 Array = new[] { "Item1" },
-                Collection = new OptionalCollection<string>(new List<string> { "Item1" })
+                Collection = OptionalCollection<string>.WithValue(["Item1"])
             };
 
             TestValidationResult<Model> result = _validator.TestValidate(model);

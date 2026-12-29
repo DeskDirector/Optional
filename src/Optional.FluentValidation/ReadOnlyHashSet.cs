@@ -130,7 +130,7 @@ namespace DeskDirector.Text.Json.Validation
 
         public HashSet<T> ToSet()
         {
-            return new HashSet<T>(HashSet.AsEnumerable(), HashSet.Comparer);
+            return [with(HashSet.Comparer), .. HashSet.AsEnumerable()];
         }
 
         public int Count => HashSet.Count;

@@ -69,7 +69,7 @@ namespace DeskDirector.Text.Json
                 }
 
                 IReadOnlyCollection<TValue>? value = _valueConverter.Read(ref reader, _valueType, options);
-                return new OptionalCollection<TValue>(value ?? Array.Empty<TValue>());
+                return new OptionalCollection<TValue>(value ?? []);
             }
 
             public override void Write(Utf8JsonWriter writer, OptionalCollection<TValue> value, JsonSerializerOptions options)

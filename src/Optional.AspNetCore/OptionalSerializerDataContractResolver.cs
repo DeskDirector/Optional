@@ -31,7 +31,7 @@ namespace DeskDirector.Text.Json.AspNetCore
                 return contract;
             }
 
-            DataProperty[] properties = contract.ObjectProperties.Select(CheckPropertyNullable).ToArray();
+            DataProperty[] properties = [.. contract.ObjectProperties.Select(CheckPropertyNullable)];
             return DataContract.ForObject(
                 contract.UnderlyingType,
                 properties,

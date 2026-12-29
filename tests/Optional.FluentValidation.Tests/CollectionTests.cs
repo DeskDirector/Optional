@@ -85,7 +85,7 @@
         [InlineData(3)] // More than 2 elements
         public void Should_Have_Error_When_List_Count_Is_Invalid(int count)
         {
-            Model model = new() { List = Enumerable.Repeat("Item", count).ToList() };
+            Model model = new() { List = [.. Enumerable.Repeat("Item", count)] };
             TestValidationResult<Model>? result = _validator.TestValidate(model);
             result.ShouldHaveValidationErrorFor(m => m.List);
         }

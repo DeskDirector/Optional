@@ -37,7 +37,7 @@
                 return OptionalCollection<TTarget>.Null;
             }
 
-            TTarget[] targets = value.Select(map).ToArray();
+            TTarget[] targets = [.. value.Select(map)];
 
             return new OptionalCollection<TTarget>(targets);
         }

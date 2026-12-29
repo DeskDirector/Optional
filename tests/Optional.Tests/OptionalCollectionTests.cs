@@ -23,7 +23,7 @@ namespace DeskDirector.Text.Json.Tests
                     {default, false, null},
                     {new OptionalCollection<int>(OptionalState.Null), false, null},
                     {new OptionalCollection<int>(OptionalState.Undefined), false, null},
-                    {new OptionalCollection<int>(Array.Empty<int>()), true, Array.Empty<int>()},
+                    { OptionalCollection<int>.WithValue([]), true, Array.Empty<int>()},
                     {new OptionalCollection<int>([1]), true, [1] }
                 };
 
@@ -47,7 +47,7 @@ namespace DeskDirector.Text.Json.Tests
                     { default, false },
                     { new OptionalCollection<int>(OptionalState.Null), true },
                     { new OptionalCollection<int>(OptionalState.Undefined), false},
-                    { new OptionalCollection<int>(Array.Empty<int>()), true },
+                    { OptionalCollection<int>.WithValue([]), true },
                     { new OptionalCollection<int>([1]), true },
                 };
 
@@ -69,10 +69,10 @@ namespace DeskDirector.Text.Json.Tests
             get {
                 TheoryData<OptionalCollection<int>, bool, IEnumerable<int>> data = new()
                 {
-                    {default, false, Array.Empty<int>()},
-                    {new OptionalCollection<int>(OptionalState.Null), false, Array.Empty<int>()},
-                    {new OptionalCollection<int>(OptionalState.Undefined), false, Array.Empty<int>()},
-                    {new OptionalCollection<int>(Array.Empty<int>()), true, Array.Empty<int>()},
+                    {default, false, []},
+                    {new OptionalCollection<int>(OptionalState.Null), false, []},
+                    {new OptionalCollection<int>(OptionalState.Undefined), false, []},
+                    { OptionalCollection<int>.WithValue([]), true, []},
                     {new OptionalCollection<int>([1]), true, [1] }
                 };
 
@@ -94,15 +94,14 @@ namespace DeskDirector.Text.Json.Tests
         }
 
         public static TheoryData<OptionalCollection<int>, int> HashCodeSamples {
-            get
-            {
+            get {
                 TheoryData<OptionalCollection<int>, int> data = new()
                 {
                     { default, OptionalState.Undefined.GetHashCode() },
                     { new OptionalCollection<int>(OptionalState.Undefined), OptionalState.Undefined.GetHashCode() },
                     { new OptionalCollection<int>(OptionalState.Null), OptionalState.Null.GetHashCode() },
                     {
-                        new OptionalCollection<int>(Array.Empty<int>()),
+                        OptionalCollection<int>.WithValue([]),
                         System.HashCode.Combine(OptionalState.HasValue, Array.Empty<int>().GetHashCode())
                     }
                 };
@@ -125,7 +124,7 @@ namespace DeskDirector.Text.Json.Tests
                     {default, "undefined"},
                     {new OptionalCollection<int>(OptionalState.Undefined), "undefined"},
                     {new OptionalCollection<int>(OptionalState.Null), "null"},
-                    {new OptionalCollection<int>(Array.Empty<int>()), Array.Empty<int>().ToString() ?? String.Empty}
+                    { OptionalCollection<int>.WithValue([]), Array.Empty<int>().ToString() ?? String.Empty}
                 };
 
                 return data;
