@@ -11,6 +11,8 @@ namespace Optional.FluentValidation.Tests
             public Optional<string[]> Array { get; set; }
 
             public OptionalCollection<string> Collection { get; set; }
+
+            public Optional<string> Email { get; set; }
         }
 
         public class ModelValidator : AbstractValidator<Model>
@@ -26,6 +28,8 @@ namespace Optional.FluentValidation.Tests
                 RuleFor(model => model.Alternative).Count(1, 2);
                 RuleFor(model => model.Array).Count(1, 2);
                 RuleFor(model => model.Collection).Count(1, 2);
+
+                RuleFor(model => model.Email).Email();
             }
         }
 
@@ -121,6 +125,22 @@ namespace Optional.FluentValidation.Tests
 
             TestValidationResult<Model> result = _validator.TestValidate(model);
             result.ShouldNotHaveAnyValidationErrors();
+        }
+
+        [Theory]
+        [InlineData("support@@sample.com")]
+        [InlineData("@support.com")]
+        [InlineData("support.com")]
+        [InlineData("support.com@")]
+        [InlineData("support@sample..com")]
+        public void Should_Have_Error_For_Invalid_Email(string email)
+        {
+            Model model = new() {
+                Email = Optional<string>.WithValue(email)
+            };
+
+            TestValidationResult<Model> result = _validator.TestValidate(model);
+            result.ShouldHaveValidationErrorFor(m => m.Email);
         }
     }
 }

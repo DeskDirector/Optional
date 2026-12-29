@@ -33,7 +33,7 @@ namespace DeskDirector.Text.Json.Validation.Validators
             }
 
             int indexOfOtherAt = input[(indexOfAt + 1)..].IndexOf('@');
-            if (indexOfOtherAt > 0) {
+            if (indexOfOtherAt >= 0) {
                 return false;
             }
 
